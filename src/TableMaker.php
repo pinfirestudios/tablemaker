@@ -14,8 +14,6 @@ namespace supercool\tablemaker;
 
 use Craft;
 use craft\base\Plugin;
-use craft\services\Plugins;
-use craft\events\PluginEvent;
 use craft\services\Fields;
 use craft\events\RegisterComponentTypesEvent;
 
@@ -34,13 +32,13 @@ class TableMaker extends Plugin
     // Static Properties
     // =========================================================================
 
-    public static $plugin;
+    public static TableMaker $plugin;
     
 
     // Public Methods
     // =========================================================================
 
-    public function init()
+    public function init(): void
     {
         parent::init();
         self::$plugin = $this;

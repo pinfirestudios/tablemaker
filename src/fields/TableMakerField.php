@@ -33,12 +33,12 @@ class TableMakerField extends Field
     // Public Properties
     // =========================================================================
 
-    public $columnsLabel;
-    public $columnsInstructions;
-    public $columnsAddRowLabel;
-    public $rowsLabel;
-    public $rowsInstructions;
-    public $rowsAddRowLabel;
+    public ?string $columnsLabel = null;
+    public ?string $columnsInstructions = null;
+    public ?string $columnsAddRowLabel = null;
+    public ?string $rowsLabel = null;
+    public ?string $rowsInstructions = null;
+    public ?string $rowsAddRowLabel = null;
 
 
     // Static Methods
@@ -68,7 +68,7 @@ class TableMakerField extends Field
      *
      * @return array
      */
-    public function rules()
+    public function rules(): array
     {
         $rules = parent::rules();
         return $rules;
@@ -105,7 +105,7 @@ class TableMakerField extends Field
      *
      * @return mixed The prepared field value
      */
-    public function normalizeValue($value, ElementInterface $element = null)
+    public function normalizeValue(mixed $value, ?ElementInterface $element = null): mixed
     {
 
         if ( !is_array($value) )
@@ -210,7 +210,7 @@ class TableMakerField extends Field
      *
      * @return null|false `false` in the event that the method is sure that no elements are going to be found.
      */
-    public function serializeValue($value, ElementInterface $element = null)
+    public function serializeValue(mixed $value, ?ElementInterface $element = null): mixed
     {
 
         if ( !empty($value['rows']) && is_array($value['rows']) )
@@ -244,7 +244,7 @@ class TableMakerField extends Field
      *
      * @return string|null
      */
-    public function getSettingsHtml()
+    public function getSettingsHtml(): ?string
     {
         // Render the settings template
         return Craft::$app->getView()->renderTemplate(
@@ -265,7 +265,7 @@ class TableMakerField extends Field
      *
      * @return string The input HTML.
      */
-    public function getInputHtml($value, ElementInterface $element = null): string
+    public function getInputHtml(mixed $value, ?ElementInterface $element = null): string
     {
         $view = Craft::$app->getView();
 
